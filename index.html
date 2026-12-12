@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf4e4">
+<meta name="description" content="Lesson 11. Plant-Based Meat 12단어 확인용 영단어 테스트 — 단어장, 뜻 맞히기, 스펠링, 영영풀이">
+<title>📚 재아 영단어 테스트 · Lesson 11</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --paper:#fbf4e4;
+  --paper2:#fffdf7;
+  --papera:rgba(251,244,228,.93);
+  --line:#e9dcc0;
+  --line2:#d8c7a3;
+  --ink:#2e2822;
+  --inks:#7a6c58;
+  --orange:#dd6c1c;
+  --oranges:#fde6cd;
+  --marker:#ffd382;
+  --green:#1f8a62;
+  --greens:#dcf3e7;
+  --red:#c93f36;
+  --reds:#fbe0dc;
+  --ring:#c2ac82;
+  --sh:0 1px 0 rgba(90,70,30,.04), 0 10px 24px -18px rgba(90,70,30,.6);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1f1a14; --paper2:#29231b; --papera:rgba(31,26,20,.93);
+    --line:#3a3126; --line2:#4a3f30; --ink:#f2e7d3; --inks:#ab9c85;
+    --orange:#f89a4d; --oranges:#3a2a1a; --marker:#8a6522;
+    --green:#63d6a5; --greens:#1d3a2c; --red:#ff8d84; --reds:#3c2320;
+    --ring:#6b5b3f; --sh:0 1px 0 rgba(0,0,0,.35), 0 12px 26px -18px rgba(0,0,0,.85);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,Roboto,"Segoe UI","Liberation Sans","Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:repeating-linear-gradient(180deg, transparent 0 31px, var(--line) 31px 32px);
+  opacity:.42;
+}
+.app{
+  position:relative; z-index:1;
+  max-width:600px; margin:0 auto;
+  padding:0 16px calc(30px + env(safe-area-inset-bottom));
+  padding-left:max(16px, env(safe-area-inset-left));
+  padding-right:max(16px, env(safe-area-inset-right));
+}
+/* ── notebook binding ───────────────────────── */
+.binding{position:relative; display:flex; justify-content:center; gap:8px; padding:11px 0 2px; height:26px}
+.binding i{
+  display:block; width:10px; height:17px; margin-top:1px;
+  border:2.5px solid var(--ring); border-radius:50%;
+  box-shadow:0 1px 1px rgba(90,70,30,.18), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.binding i:nth-child(odd){transform:rotate(10deg) translateY(-1px)}
+.binding i:nth-child(even){transform:rotate(-10deg)}
+.binding i:nth-child(3n){opacity:.8}
+.binding i:nth-child(3n+2){opacity:.92}
+/* ── header ─────────────────────────────────── */
+.hdr{padding:8px 2px 14px}
+.eyebrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px; font-weight:700; color:var(--inks); letter-spacing:.01em}
+.hl{
+  position:relative; display:inline-block; padding:0 3px; font-weight:800; color:var(--ink);
+  background-image:linear-gradient(180deg, transparent 40%, var(--marker) 40%, var(--marker) 82%, transparent 82%);
+  background-repeat:no-repeat; background-size:0% 100%;
+  animation:sweep .85s .15s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes sweep{to{background-size:100% 100%}}
+h1{
+  margin:10px 0 6px; font-size:clamp(23px,6.6vw,29px); line-height:1.28; letter-spacing:-.015em;
+  font-family:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif; font-weight:400;
+}
+.sub{margin:0; font-size:13px; color:var(--inks)}
+/* ── mode cards ─────────────────────────────── */
+.modes{display:grid; gap:11px; margin-top:8px}
+.mode{
+  display:grid; grid-template-columns:48px 1fr 16px; align-items:center; gap:12px;
+  width:100%; text-align:left; font:inherit; color:inherit; cursor:pointer;
+  background:var(--paper2); border:1px solid var(--line); border-radius:var(--r);
+  padding:13px 14px; box-shadow:var(--sh);
+  transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.mode:hover{border-color:var(--line2)}
+.mode:active{transform:scale(.985)}
+.mode .ic{
+  width:48px; height:48px; border-radius:14px; display:grid; place-items:center;
+  background:var(--oranges); font-size:22px;
+}
+.mode h2{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.01em}
+.mode p{margin:3px 0 0; font-size:12.5px; color:var(--inks); line-height:1.4}
+.mode .go{color:var(--line2); font-size:18px; font-weight:800}
+.steps{
+  margin:20px 0 0; padding:14px 15px; border:1px dashed var(--line2); border-radius:var(--r);
+  background:rgba(255,255,255,.28);
+}
+.steps h2{margin:0 0 9px; font-size:12px; font-weight:800; letter-spacing:.04em; color:var(--inks)}
+.steps ol{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.steps li{display:grid; grid-template-columns:20px 1fr; gap:9px; align-items:start; font-size:13px; line-height:1.45}
+.steps b{
+  display:grid; place-items:center; width:20px; height:20px; border-radius:50%;
+  background:var(--oranges); color:var(--orange); font-size:11px; font-weight:800;
+}
+@media (prefers-color-scheme:dark){ .steps{background:rgba(255,255,255,.04)} }
+.note{
+  margin:18px 0 0; padding-top:14px; border-top:1px dashed var(--line);
+  font-size:12px; color:var(--inks); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+/* ── top bar ────────────────────────────────── */
+.top{
+  position:sticky; top:0; z-index:6;
+  display:flex; align-items:center; gap:12px;
+  padding:10px 0 10px;
+  background:linear-gradient(var(--papera) 0%, var(--papera) 72%, transparent 100%);
+  backdrop-filter:blur(6px);
+}
+.top .grow{flex:1; min-width:0}
+.tname{font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.count{font-size:12.5px; font-weight:800; color:var(--inks); font-variant-numeric:tabular-nums; flex:0 0 auto}
+.iconbtn{
+  width:44px; height:44px; flex:0 0 auto; padding:0;
+  display:grid; place-items:center; cursor:pointer;
+  background:var(--paper2); color:var(--ink);
+  border:1px solid var(--line); border-radius:14px; font-size:18px;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.iconbtn:active{transform:scale(.93)}
+.iconbtn.sm{width:36px; height:36px; border-radius:11px; font-size:15px}
+.iconbtn.round{border-radius:50%; width:46px; height:46px}
+.bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:8px}
+.bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, var(--orange), #f0a24a); transition:width .3s ease}
+/* ── word cards ─────────────────────────────── */
+.lead{margin:2px 0 12px; font-size:12.5px; color:var(--inks)}
+.cards{display:grid; gap:11px}
+.wcard{
+  position:relative;
+  background:var(--paper2); border:1px solid var(--line); border-radius:var(--r);
+  padding:13px 14px 14px; box-shadow:var(--sh);
+}
+.wrow{display:grid; grid-template-columns:20px 1fr auto; gap:9px; align-items:start}
+.wnum{font-family:"Gaegu","Jua","Pretendard",sans-serif; font-size:15px; font-weight:700; color:var(--orange); padding-top:4px; opacity:.85}
+.wmain{min-width:0}
+.wword{margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.2; word-break:break-word}
+.wsyl{margin-top:3px; font-size:12.5px; font-weight:700; color:var(--orange); letter-spacing:.02em}
+.wbtns{display:flex; gap:6px; align-items:center}
+.star[aria-pressed="true"]{color:#e0a11a; border-color:#e6c067; background:rgba(255,211,130,.28)}
+.wmeta{display:flex; align-items:center; gap:6px; margin-top:9px; flex-wrap:wrap}
+.pos{
+  font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--inks); border:1px solid var(--line2); border-radius:6px; padding:1px 6px;
+}
+.poskr{font-size:11px; color:var(--inks)}
+.wdef{margin:7px 0 0; font-size:14px; color:var(--ink); line-height:1.5}
+.wkr{margin:6px 0 0; font-size:17px; font-weight:800; letter-spacing:-.015em; color:var(--orange)}
+/* ── quiz ───────────────────────────────────── */
+.qcard{
+  background:var(--paper2); border:1px solid var(--line); border-radius:20px;
+  padding:16px 15px 18px; box-shadow:var(--sh); margin-top:2px;
+  animation:pop .22s ease-out;
+}
+@keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.qrow{display:flex; align-items:center; gap:10px; margin-top:6px}
+.qword{margin:0; font-size:clamp(28px,9vw,38px); font-weight:800; letter-spacing:-.03em; line-height:1.15; word-break:break-word; flex:1; min-width:0}
+.ask{margin:12px 0 0; font-size:13.5px; color:var(--inks); font-weight:600}
+.qdef{
+  margin:10px 0 0; padding:3px 0 3px 13px; border-left:3px solid var(--marker);
+  font-size:17.5px; line-height:1.5; font-weight:700; letter-spacing:-.012em;
+  color:var(--ink); animation:pop .22s ease-out;
+}
+.qdef.sm{font-size:14.5px; font-weight:600; color:var(--inks); border-left-color:var(--line2)}
+.krbig{margin:10px 0 0; font-size:clamp(26px,8vw,34px); font-weight:800; letter-spacing:-.03em; line-height:1.25}
+.opts{display:grid; gap:9px; margin-top:14px}
+.opt{
+  display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:center;
+  text-align:left; font:inherit; font-size:15.5px; font-weight:600; color:inherit; cursor:pointer;
+  background:var(--paper); border:1.5px solid var(--line); border-radius:14px;
+  padding:13px 13px; min-height:56px;
+  transition:transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.opt:hover{border-color:var(--line2)}
+.opt:active{transform:scale(.99)}
+.opt .k{
+  width:28px; height:28px; border-radius:8px; display:grid; place-items:center;
+  font-size:12px; font-weight:800; color:var(--inks); background:var(--paper2); border:1px solid var(--line);
+}
+.opt.correct{border-color:var(--green); background:var(--greens); color:var(--green)}
+.opt.correct .k{border-color:var(--green); color:var(--green); background:transparent}
+.opt.wrong{border-color:var(--red); background:var(--reds); color:var(--red)}
+.opt.wrong .k{border-color:var(--red); color:var(--red); background:transparent}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.slots{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:15px 0 11px}
+.slot{
+  width:27px; height:36px; display:grid; place-items:center;
+  background:var(--paper); border:1.5px dashed var(--line2); border-radius:9px;
+  font-size:18px; font-weight:800; line-height:1; color:var(--ink); text-align:center;
+}
+.slot.first{border-style:solid; border-color:var(--orange); background:var(--oranges); color:var(--orange)}
+.slot.gap{width:11px; height:36px; border:0; background:transparent}
+.hint{margin:0 0 10px; font-size:12px; color:var(--inks)}
+.input{
+  width:100%; font:inherit; font-size:20px; font-weight:800; letter-spacing:.02em;
+  padding:14px; border-radius:14px; border:1.5px solid var(--line);
+  background:var(--paper); color:var(--ink); -webkit-appearance:none;
+}
+.input::placeholder{font-weight:600; color:var(--inks); opacity:.6; font-size:16px}
+.input:focus{outline:none; border-color:var(--orange); box-shadow:0 0 0 4px var(--oranges)}
+.input:disabled{opacity:.85}
+.btn{
+  display:block; width:100%; font:inherit; font-size:16px; font-weight:800;
+  padding:16px; border:0; border-radius:16px; cursor:pointer;
+  background:var(--orange); color:#fff; letter-spacing:-.01em;
+  box-shadow:0 10px 20px -12px rgba(221,108,28,.9);
+  margin-top:12px; transition:transform .12s ease, filter .12s ease;
+}
+.btn:active{transform:scale(.985); filter:brightness(.96)}
+.btn.ghost{background:transparent; border:1.5px solid var(--line2); color:var(--ink); box-shadow:none}
+.btn.soft{background:var(--oranges); color:var(--orange); box-shadow:none}
+.btn:disabled{opacity:.6; cursor:default}
+.fb{
+  display:flex; gap:8px; align-items:flex-start;
+  margin-top:14px; padding:12px 13px; border-radius:13px;
+  font-size:14px; font-weight:600; line-height:1.45;
+  animation:pop .2s ease-out;
+}
+.fb.ok{background:var(--greens); color:var(--green)}
+.fb.no{background:var(--reds); color:var(--red)}
+.fb b{font-weight:800}
+.fb .dim{color:var(--inks); font-weight:600}
+/* ── result ─────────────────────────────────── */
+.result{text-align:center; padding:16px 4px 4px}
+.rtag{margin:0; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--inks); text-transform:uppercase}
+.score{
+  margin:8px 0 0; font-size:clamp(42px,13vw,54px); font-weight:800; letter-spacing:-.04em;
+  line-height:1.05; font-variant-numeric:tabular-nums; display:flex;
+  align-items:baseline; justify-content:center; gap:6px;
+}
+.score em{font-style:normal; font-size:.44em; font-weight:800; color:var(--inks); letter-spacing:-.01em}
+.rstamp{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:14px; padding:7px 16px;
+  border:3px double var(--red); border-radius:10px; color:var(--red);
+  font-size:15px; font-weight:800; letter-spacing:.04em;
+  transform:rotate(-6deg);
+  animation:stampIn .45s .1s cubic-bezier(.2,1.5,.4,1) both;
+}
+.rstamp em{font-style:normal; font-size:13px}
+@keyframes stampIn{from{opacity:0; transform:rotate(-6deg) scale(1.9)}to{opacity:1; transform:rotate(-6deg) scale(1)}}
+.msg{margin:16px 0 0; font-size:15px; font-weight:700; line-height:1.5; color:var(--ink)}
+.wrongbox{margin-top:22px; text-align:left}
+.wrongbox h3{
+  margin:0 0 9px; font-size:13px; font-weight:800; color:var(--inks);
+  letter-spacing:.04em; text-transform:uppercase; display:flex; justify-content:space-between; gap:8px;
+}
+.wrow2{
+  display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center;
+  background:var(--paper2); border:1px solid var(--line); border-radius:13px;
+  padding:10px 12px; margin-bottom:8px;
+}
+.wrow2 .l{min-width:0}
+.wrow2 b{font-size:15.5px; font-weight:800; letter-spacing:-.01em}
+.wrow2 small{display:block; font-size:12.5px; color:var(--inks); margin-top:1px}
+.allgood{
+  margin-top:20px; padding:16px; border-radius:16px; text-align:center;
+  background:var(--greens); color:var(--green); font-weight:800; font-size:14.5px;
+}
+.actions{margin-top:18px; display:grid; gap:9px}
+.actions .btn{margin-top:0}
+/* ── wide ───────────────────────────────────── */
+@media (min-width:640px){
+  html[data-wide] .app{max-width:760px}
+  html[data-wide] .modes{grid-template-columns:1fr 1fr}
+  html[data-wide] .cards{grid-template-columns:1fr 1fr}
+  html[data-wide] .steps{
+  margin:20px 0 0; padding:14px 15px; border:1px dashed var(--line2); border-radius:var(--r);
+  background:rgba(255,255,255,.28);
+}
+.steps h2{margin:0 0 9px; font-size:12px; font-weight:800; letter-spacing:.04em; color:var(--inks)}
+.steps ol{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+.steps li{display:grid; grid-template-columns:20px 1fr; gap:9px; align-items:start; font-size:13px; line-height:1.45}
+.steps b{
+  display:grid; place-items:center; width:20px; height:20px; border-radius:50%;
+  background:var(--oranges); color:var(--orange); font-size:11px; font-weight:800;
+}
+@media (prefers-color-scheme:dark){ .steps{background:rgba(255,255,255,.04)} }
+.note{border-top-style:solid}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="binding" id="binding" aria-hidden="true"></div>
+  <main id="main"></main>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var WORDS = [
+    {w:'ingredient', pos:'noun', posKr:'명사', def:'one of the foods used to make a dish', kr:'재료', syl:'in · gre · di · ent'},
+    {w:'vegetarian', pos:'noun', posKr:'명사', def:'a person who does not eat meat', kr:'채식주의자', syl:'veg · e · ta · ri · an'},
+    {w:'planet', pos:'noun', posKr:'명사', def:'a very large round object in space that moves around a star', kr:'행성', syl:'plan · et'},
+    {w:'farmland', pos:'noun', posKr:'명사', def:'a piece of land used to grow crops or raise animals for food', kr:'농지', syl:'farm · land'},
+    {w:'cut down', pos:'verb phrase', posKr:'동사구', def:'to make a tree fall by cutting it near the bottom', kr:'(나무를 잘라) 쓰러뜨리다', syl:'cut / down'},
+    {w:'heart', pos:'noun', posKr:'명사', def:'the organ in your chest that pumps blood', kr:'심장', syl:'heart'},
+    {w:'blend', pos:'verb', posKr:'동사', def:'to fully mix things into a smooth substance', kr:'섞다, 혼합하다', syl:'blend'},
+    {w:'add', pos:'verb', posKr:'동사', def:'to put something with one or more things', kr:'첨가하다', syl:'add'},
+    {w:'process', pos:'noun', posKr:'명사', def:'a set of actions that are done in order to achieve a goal', kr:'과정', syl:'pro · cess'},
+    {w:'produce', pos:'verb', posKr:'동사', def:'to make something to be sold', kr:'생산하다', syl:'pro · duce'},
+    {w:'harm', pos:'verb', posKr:'동사', def:'to make something worse', kr:'해치다', syl:'harm'},
+    {w:'room', pos:'noun', posKr:'명사', def:'the amount of space that a thing needs', kr:'자리, 공간', syl:'room'}
+  ];
+
+  var PRAISE = ['정답이에요! 👏','딱 맞았어요! ✨','좋아요! 👌','완벽해요! 🌟','멋져요! 💪'];
+  var KEYS = ['A','B','C','D'];
+  var STORE = 'jvq.v1.star.';
+
+  var S = {
+    screen:'home', mode:'cards',
+    qs:[], qi:0, answers:[], pick:null, answered:false, ok:false,
+    stars:{}, pool:null, basePool:null
+  };
+
+  var main = document.getElementById('main');
+
+  /* ── helpers ─────────────────────────────── */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function shuffle(a){
+    var b = a.slice();
+    for(var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; }
+    return b;
+  }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function norm(s){
+    return String(s).toLowerCase().replace(/[\s\-\u2018\u2019'.·]/g,'');
+  }
+  function starKey(w){ return STORE + w.replace(/\s+/g,'-'); }
+  function loadStars(){
+    for(var i=0;i<WORDS.length;i++){
+      try{ if(localStorage.getItem(starKey(WORDS[i].w))==='1') S.stars[i]=true; }catch(e){}
+    }
+  }
+  function starCount(){
+    var n=0; for(var k in S.stars){ if(S.stars[k]) n++; } return n;
+  }
+
+  /* ── speech ──────────────────────────────── */
+  var speechOK = (typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined');
+  var voice = null;
+  function chooseVoice(){
+    try{
+      var vs = window.speechSynthesis.getVoices() || [];
+      if(!vs.length) return;
+      var us = vs.filter(function(v){ return /^en[-_]US/i.test(v.lang); });
+      var female = us.filter(function(v){ return /female|samantha|zira|aria|jenny|google us/i.test(v.name); });
+      var g = (female[0] || us[0] || vs.filter(function(v){ return /^en/i.test(v.lang); })[0]);
+      voice = g || null;
+    }catch(e){}
+  }
+  if(speechOK){
+    chooseVoice();
+    try{ window.speechSynthesis.addEventListener('voiceschanged', chooseVoice); }catch(e){}
+  }
+  function speak(text){
+    if(!speechOK) return false;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      u.pitch = 1;
+      if(voice) u.voice = voice;
+      window.speechSynthesis.speak(u);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  /* ── audio buttons ───────────────────────── */
+  function speakBtn(text, cls, label){
+    if(!speechOK) return '';
+    return '<button class="iconbtn ' + (cls||'') + '" data-act="speak" data-text="' + esc(text) + '" aria-label="' + esc(label||'발음 듣기') + '">🔊</button>';
+  }
+
+  /* ── views ───────────────────────────────── */
+  function viewHome(){
+    var total = WORDS.length;
+    return '' +
+      '<header class="hdr">' +
+        '<div class="eyebrow"><span class="hl">Lesson 11</span><span>Plant-Based Meat</span></div>' +
+        '<h1>📚 재아 영단어 테스트</h1>' +
+        '<p class="sub">' + total + '개 단어 · 4가지 방법으로 스스로 확인해요</p>' +
+      '</header>' +
+      '<nav class="modes">' +
+        modeCard('cards','👀','단어장 훑어보기','12단어 · 음절 · 발음 · 뜻','단어를 보며 뜻과 발음을 먼저 익혀요') +
+        modeCard('meaning','🎯','뜻 맞히기 퀴즈','12문제 · 4지선다','영어 단어를 보고 알맞은 한글 뜻을 골라요') +
+        modeCard('spelling','✍️','스펠링 시험','12문제 · 직접 입력','뜻을 보고 영어 철자를 직접 써요') +
+        modeCard('definition','📖','영영풀이 퀴즈','12문제 · 4지선다','영영풀이를 읽고 알맞은 단어를 골라요') +
+      '</nav>' +
+      '<section class="steps">' +
+        '<h2>이렇게 공부해요</h2>' +
+        '<ol>' +
+          '<li><b>1</b><span>단어장으로 음절과 발음을 먼저 익혀요</span></li>' +
+          '<li><b>2</b><span>뜻·스펠링·영영풀이 세 가지로 스스로 확인해요</span></li>' +
+          '<li><b>3</b><span>성적표에서 틀린 단어만 다시 풀어요</span></li>' +
+        '</ol>' +
+      '</section>' +
+      '<p class="note"><span>NE Build &amp; Grow · Lesson 11</span><span>외운 단어 ☆ 표시는 저장돼요</span></p>';
+  }
+  function modeCard(mode, icon, title, meta, desc){
+    return '<button class="mode" data-act="mode" data-mode="' + mode + '">' +
+      '<span class="ic" aria-hidden="true">' + icon + '</span>' +
+      '<span><h2>' + esc(title) + '</h2><p>' + esc(meta) + ' — ' + esc(desc) + '</p></span>' +
+      '<span class="go" aria-hidden="true">›</span>' +
+    '</button>';
+  }
+
+  function viewCards(){
+    var html = '' +
+      '<div class="top">' +
+        '<button class="iconbtn" data-act="home" aria-label="처음으로">←</button>' +
+        '<div class="grow"><div class="tname">👀 단어장 훑어보기</div></div>' +
+        '<span class="count" id="starcount">외운 단어 ' + starCount() + '/' + WORDS.length + '</span>' +
+      '</div>' +
+      '<p class="lead">단어를 읽고 🔊 를 눌러 발음을 들어 보세요. 외운 단어는 ☆ 를 눌러 표시해 둘 수 있어요.</p>' +
+      '<div class="cards">';
+    WORDS.forEach(function(w,i){
+      var starred = !!S.stars[i];
+      html += '<article class="wcard">' +
+        '<div class="wrow">' +
+          '<span class="wnum">' + (i+1) + '</span>' +
+          '<div class="wmain">' +
+            '<h2 class="wword">' + esc(w.w) + '</h2>' +
+            (w.syl && w.syl.toLowerCase() !== w.w.toLowerCase() ? '<div class="wsyl">' + esc(w.syl) + '</div>' : '') +
+          '</div>' +
+          '<div class="wbtns">' +
+            speakBtn(w.w, 'sm', w.w + ' 발음 듣기') +
+            '<button class="iconbtn sm star" data-act="star" data-i="' + i + '" aria-pressed="' + (starred?'true':'false') + '" aria-label="외운 단어로 표시">' + (starred?'★':'☆') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wmeta"><span class="pos">' + esc(w.pos) + '</span><span class="poskr">' + esc(w.posKr) + '</span></div>' +
+        '<p class="wdef">' + esc(w.def) + '</p>' +
+        '<p class="wkr">' + esc(w.kr) + '</p>' +
+      '</article>';
+    });
+    html += '</div><div class="actions"><button class="btn soft" data-act="mode" data-mode="meaning">🎯 바로 뜻 맞히기 퀴즈 풀기</button></div>';
+    return html;
+  }
+
+  function modeLabel(mode){
+    return {cards:'단어장', meaning:'뜻 맞히기', spelling:'스펠링 시험', definition:'영영풀이'}[mode] || '';
+  }
+
+  function viewQuiz(){
+    var q = S.qs[S.qi], w = WORDS[q.wi];
+    var total = S.qs.length;
+    var pct = Math.round(((S.qi + (S.answered ? 1 : 0)) / total) * 100);
+    var html = '' +
+      '<div class="top">' +
+        '<button class="iconbtn" data-act="quit" aria-label="그만두기">←</button>' +
+        '<div class="grow">' +
+          '<div class="tname">' + esc(modeLabel(S.mode)) + '</div>' +
+          '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '</div>' +
+        '<span class="count">' + (S.qi+1) + ' / ' + total + '</span>' +
+      '</div>';
+
+    html += '<section class="qcard">';
+
+    if(q.type === 'meaning'){
+      html += '<div class="qrow"><h2 class="qword">' + esc(w.w) + '</h2>' + speakBtn(w.w, 'round', w.w + ' 발음 듣기') + '</div>' +
+        (w.syl && w.syl.toLowerCase() !== w.w.toLowerCase() ? '<div class="wsyl">' + esc(w.syl) + '</div>' : '') +
+        '<p class="ask">이 단어의 뜻은 무엇일까요?</p>' + optionsHTML(q);
+    } else if(q.type === 'definition'){
+      html += '<blockquote class="qdef">“' + esc(w.def) + '”</blockquote>' +
+        '<p class="ask">이 뜻에 맞는 단어를 골라 보세요.</p>' + optionsHTML(q);
+    } else {
+      var letters = w.w.replace(/[^A-Za-z]/g,'').length;
+      var twoWords = /\s/.test(w.w);
+      html += '<p class="krbig">' + esc(w.kr) + '</p>' +
+        '<blockquote class="qdef sm">' + esc(w.def) + '</blockquote>' +
+        '<div class="qrow" style="margin-top:12px">' + speakBtn(w.w, '', w.w + ' 발음 듣기') +
+          '<span class="hint" style="margin:0">단어 발음을 듣고 철자를 써 보세요.</span></div>' +
+        '<div class="slots" aria-hidden="true">' + slotsHTML(w.w) + '</div>' +
+        '<p class="hint">' + letters + '글자' + (twoWords ? ' · 두 단어예요. 띄어쓰기를 넣어 쓰세요' : '') + '</p>' +
+        '<form data-form="spell" novalidate>' +
+          '<input class="input" id="spell" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="여기에 영어 단어를 써요"' + (S.answered ? ' disabled' : '') + ' value="' + (S.answered ? esc(S.given || '') : '') + '" aria-label="영어 단어 입력">' +
+          (S.answered ? '' : '<button class="btn" type="submit">확인</button>') +
+        '</form>';
+    }
+
+    html += feedbackHTML();
+
+    if(S.answered){
+      var last = (S.qi >= S.qs.length - 1);
+      html += '<button class="btn" data-act="next" id="nextbtn">' + (last ? '결과 보기 →' : '다음 문제 →') + '</button>';
+    }
+    html += '</section>';
+
+    if(S.mode === 'spelling' && !S.answered){
+      html += '<p class="note"><span>대소문자와 앞뒤 공백은 상관없어요</span><span>모르면 🔊 로 다시 들어 보세요</span></p>';
+    }
+    return html;
+  }
+
+  function optionsHTML(q){
+    var html = '<div class="opts">';
+    q.options.forEach(function(o,i){
+      var cls = 'opt';
+      if(S.answered){
+        if(o.correct) cls += ' correct';
+        else if(i === S.pick) cls += ' wrong';
+        else cls += ' dim';
+      }
+      html += '<button class="' + cls + '" data-act="pick" data-i="' + i + '"' + (S.answered?' disabled':'') + '>' +
+        '<span class="k">' + KEYS[i] + '</span><span>' + esc(o.text) + '</span>' +
+      '</button>';
+    });
+    return html + '</div>';
+  }
+
+  function slotsHTML(word){
+    var out = '';
+    for(var i=0;i<word.length;i++){
+      var c = word.charAt(i);
+      if(c === ' '){ out += '<span class="slot gap"></span>'; continue; }
+      out += '<span class="slot' + (i===0 ? ' first' : '') + '">' + (i===0 ? esc(c) : '') + '</span>';
+    }
+    return out;
+  }
+
+  function feedbackHTML(){
+    if(!S.answered) return '';
+    var q = S.qs[S.qi], w = WORDS[q.wi];
+    if(S.ok) return '<div class="fb ok"><span aria-hidden="true">✅</span><span>' + esc(pick(PRAISE)) + '</span></div>';
+    var ans = (q.type === 'meaning') ? w.kr : w.w;
+    var extra = (q.type === 'meaning') ? '' : ' <span class="dim">(' + esc(w.kr) + ')</span>';
+    return '<div class="fb no"><span aria-hidden="true">✏️</span><span>정답은 <b>' + esc(ans) + '</b>' + extra + ' 예요.</span></div>';
+  }
+
+  function viewResult(){
+    var total = S.qs.length;
+    var right = 0, wrong = [];
+    S.answers.forEach(function(a){
+      if(a.ok) right++; else wrong.push(a);
+    });
+    var pct = total ? Math.round(right / total * 100) : 0;
+    var stamp, msg;
+    if(pct === 100){ stamp='만점'; msg='완벽해요! ' + total + '문제를 모두 맞혔어요 🎉'; }
+    else if(pct >= 80){ stamp='참 잘했어요'; msg='아주 잘했어요! 틀린 단어만 다시 풀면 만점이에요.'; }
+    else if(pct >= 60){ stamp='잘했어요'; msg='좋아요! 틀린 단어부터 다시 익혀 봐요.'; }
+    else { stamp='다시 도전'; msg='괜찮아요. 단어장으로 한 번 더 보고 다시 풀어 봐요.'; }
+
+    var html = '<div class="top">' +
+        '<button class="iconbtn" data-act="home" aria-label="처음으로">←</button>' +
+        '<div class="grow"><div class="tname">' + esc(modeLabel(S.mode)) + ' 성적표</div></div>' +
+        '<span class="count">' + right + '/' + total + '</span>' +
+      '</div>' +
+      '<section class="result">' +
+        '<p class="rtag">' + esc(modeLabel(S.mode)) + ' 결과</p>' +
+        '<h2 class="score">' + right + '<em>/ ' + total + '점</em></h2>' +
+        '<div class="rstamp"><span>' + esc(stamp) + '</span><em>★</em></div>' +
+        '<p class="msg">' + esc(msg) + '</p>' +
+      '</section>';
+
+    if(wrong.length){
+      html += '<div class="wrongbox"><h3><span>틀린 단어</span><span>' + wrong.length + '개</span></h3>';
+      wrong.forEach(function(a){
+        var w = WORDS[a.wi];
+        html += '<div class="wrow2"><div class="l"><b>' + esc(w.w) + '</b><small>' + esc(w.kr) + ' · ' + esc(w.posKr) + '</small></div>' +
+          speakBtn(w.w, 'sm', w.w + ' 발음 듣기') + '</div>';
+      });
+      html += '<p class="lead" style="margin-top:10px">틀린 단어는 위에서 🔊 로 발음을 다시 들어 보세요.</p></div>';
+    } else {
+      html += '<div class="allgood">틀린 단어가 하나도 없어요. 최고예요! 🏆</div>';
+    }
+
+    html += '<div class="actions">';
+    if(wrong.length){
+      html += '<button class="btn" data-act="retry" data-kind="wrong">틀린 단어만 다시 풀기 (' + wrong.length + '문제)</button>';
+    }
+    html += '<button class="btn ghost" data-act="retry" data-kind="all">' + (S.mode==='spelling'?'스펠링 시험':'같은 시험') + ' 처음부터 다시 풀기</button>' +
+      '<button class="btn ghost" data-act="home">처음으로 돌아가기</button></div>';
+    return html;
+  }
+
+  /* ── render ──────────────────────────────── */
+  function render(){
+    if(S.screen === 'cards') main.innerHTML = viewCards();
+    else if(S.screen === 'quiz') main.innerHTML = viewQuiz();
+    else if(S.screen === 'result') main.innerHTML = viewResult();
+    else main.innerHTML = viewHome();
+    window.scrollTo(0,0);
+    if(S.screen === 'quiz' && S.answered){
+      var nb = document.getElementById('nextbtn');
+      if(nb){ try{ nb.focus({preventScroll:true}); }catch(e){} }
+    }
+    if(S.screen === 'quiz' && !S.answered && S.mode === 'spelling'){
+      var inp = document.getElementById('spell');
+      if(inp && window.innerWidth > 700){ try{ inp.focus({preventScroll:true}); }catch(e){} }
+    }
+  }
+
+  /* ── quiz engine ─────────────────────────── */
+  function buildQuestions(mode, pool){
+    var list = shuffle(pool.slice());
+    var allIdx = WORDS.map(function(_,i){ return i; });
+    return list.map(function(wi){
+      var w = WORDS[wi];
+      if(mode === 'spelling') return {type:'spelling', wi:wi};
+      var others = shuffle(allIdx.filter(function(i){ return i !== wi; })).slice(0,3);
+      var opts;
+      if(mode === 'meaning'){
+        opts = shuffle([{text:w.kr, correct:true}].concat(others.map(function(i){ return {text:WORDS[i].kr, correct:false}; })));
+        return {type:'meaning', wi:wi, options:opts};
+      }
+      opts = shuffle([{text:w.w, correct:true}].concat(others.map(function(i){ return {text:WORDS[i].w, correct:false}; })));
+      return {type:'definition', wi:wi, options:opts};
+    });
+  }
+
+  function startMode(mode, pool, basePool){
+    var all = WORDS.map(function(_,i){ return i; });
+    S.mode = mode;
+    S.pool = pool || all;
+    if(!basePool) S.basePool = (pool || all).slice();
+    if(mode === 'cards'){ S.screen = 'cards'; render(); return; }
+    S.qs = buildQuestions(mode, S.pool);
+    S.qi = 0; S.answers = []; S.answered = false; S.pick = null; S.ok = false; S.given = '';
+    S.screen = 'quiz';
+    render();
+  }
+
+  function chooseOption(i){
+    if(S.answered) return;
+    var q = S.qs[S.qi], o = q.options[i];
+    if(!o) return;
+    S.answered = true;
+    S.pick = i;
+    S.ok = !!o.correct;
+    S.given = o.text;
+    S.answers.push({wi:q.wi, ok:S.ok, given:o.text, type:q.type});
+    render();
+    if(S.ok) speak(WORDS[q.wi].w);
+  }
+
+  function checkSpelling(value){
+    if(S.answered) return;
+    var q = S.qs[S.qi], w = WORDS[q.wi];
+    var given = String(value == null ? '' : value);
+    if(!given.trim()) return;
+    S.answered = true;
+    S.ok = norm(given) === norm(w.w);
+    S.given = given;
+    S.pick = null;
+    S.answers.push({wi:q.wi, ok:S.ok, given:given, type:q.type});
+    render();
+    if(S.ok) speak(w.w);
+  }
+
+  function nextQuestion(){
+    if(!S.answered) return;
+    if(S.qi >= S.qs.length - 1){ S.screen = 'result'; render(); return; }
+    S.qi++;
+    S.answered = false;
+    S.pick = null;
+    S.ok = false;
+    S.given = '';
+    render();
+  }
+
+  function toggleStar(i, btn){
+    var on = !S.stars[i];
+    S.stars[i] = on;
+    try{
+      if(on) localStorage.setItem(starKey(WORDS[i].w), '1');
+      else localStorage.removeItem(starKey(WORDS[i].w));
+    }catch(e){}
+    if(btn){
+      btn.textContent = on ? '★' : '☆';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var sc = document.getElementById('starcount');
+    if(sc) sc.textContent = '외운 단어 ' + starCount() + '/' + WORDS.length;
+  }
+
+  /* ── events ──────────────────────────────── */
+  main.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if(!el || !main.contains(el)) return;
+    var act = el.getAttribute('data-act');
+
+    if(act === 'mode'){ startMode(el.getAttribute('data-mode')); return; }
+    if(act === 'home'){ S.screen = 'home'; render(); return; }
+    if(act === 'quit'){ S.screen = 'home'; render(); return; }
+    if(act === 'speak'){ speak(el.getAttribute('data-text') || ''); return; }
+    if(act === 'star'){ toggleStar(parseInt(el.getAttribute('data-i'),10), el); return; }
+    if(act === 'pick'){ chooseOption(parseInt(el.getAttribute('data-i'),10)); return; }
+    if(act === 'next'){ nextQuestion(); return; }
+    if(act === 'retry'){
+      var kind = el.getAttribute('data-kind');
+      var pool;
+      if(kind === 'wrong'){
+        pool = S.answers.filter(function(a){ return !a.ok; }).map(function(a){ return a.wi; });
+        pool = pool.filter(function(v,i){ return pool.indexOf(v) === i; });
+        if(!pool.length) pool = (S.basePool || WORDS.map(function(_,i){ return i; }));
+      } else {
+        pool = (S.basePool && S.basePool.length ? S.basePool : S.pool).slice();
+      }
+      startMode(S.mode, pool, S.basePool);
+      return;
+    }
+  });
+
+  main.addEventListener('submit', function(e){
+    var f = e.target.closest('[data-form="spell"]');
+    if(!f) return;
+    e.preventDefault();
+    var inp = f.querySelector('input');
+    checkSpelling(inp ? inp.value : '');
+  });
+
+  /* ── boot ────────────────────────────────── */
+  var ring = document.getElementById('binding');
+  var rings = '';
+  for(var r=0;r<11;r++) rings += '<i></i>';
+  ring.innerHTML = rings;
+
+  loadStars();
+  render();
+})();
+</script>
+</body>
+</html>
