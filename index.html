@@ -183,6 +183,33 @@ h1{
   color:var(--ink); animation:pop .22s ease-out;
 }
 .qdef.sm{font-size:14.5px; font-weight:600; color:var(--inks); border-left-color:var(--line2)}
+/* ── definitions are buttons: tap to hear def-{slug}.mp3 ── */
+.defplay{
+  display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:start;
+  width:100%; text-align:left; font-family:inherit; cursor:pointer;
+  -webkit-appearance:none; appearance:none;
+  margin:8px 0 0; padding:8px 10px 8px 9px;
+  background:rgba(255,211,130,.16);
+  border:1px solid var(--line); border-left:3px solid var(--marker);
+  border-radius:4px 12px 12px 4px;
+  transition:background .14s ease, border-color .14s ease, transform .12s ease;
+}
+.defplay:hover{background:rgba(255,211,130,.3); border-color:var(--line2)}
+.defplay:active{transform:scale(.99)}
+.defplay:focus-visible{outline:2px solid var(--orange); outline-offset:2px}
+.defplay .spk{
+  display:grid; place-items:center; width:24px; height:24px; margin-top:1px;
+  border-radius:7px; background:var(--oranges); font-size:12px; line-height:1;
+}
+.defplay .dtx{min-width:0}
+.defplay.qdef.sm{color:var(--ink); font-weight:700}
+.defplay.playing{background:var(--oranges); border-color:var(--orange); border-left-color:var(--orange)}
+.defplay.playing .spk{background:var(--paper2); animation:beat .7s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@media (prefers-color-scheme:dark){
+  .defplay{background:rgba(255,211,130,.1)}
+  .defplay:hover{background:rgba(255,211,130,.18)}
+}
 .krbig{margin:10px 0 0; font-size:clamp(26px,8vw,34px); font-weight:800; letter-spacing:-.03em; line-height:1.25}
 .opts{display:grid; gap:9px; margin-top:14px}
 .opt{
@@ -414,6 +441,13 @@ h1{
       return a;
     }catch(e){ return null; }
   }
+  var playingBtn = null;   /* the definition button whose MP3 is sounding */
+  function clearPlayingBtn(){
+    if(playingBtn){
+      try{ playingBtn.classList.remove('playing'); }catch(e){}
+      playingBtn = null;
+    }
+  }
   function stopAudio(){
     if(currentAudio){
       try{ currentAudio.pause(); currentAudio.currentTime = 0; }catch(e){}
@@ -421,19 +455,22 @@ h1{
     }
     try{ if(speechOK) window.speechSynthesis.cancel(); }catch(e){}
   }
-  function speak(text){
-    var slug = slugOf(text);
+  /* one entry point for every sound: fileSlug is the mp3 under audio/, text is the fallback */
+  function playFile(fileSlug, text, onDone){
     stopAudio();
-    if(brokenAudio[slug]) return speakFallback(text);
-    var a = audioFor(slug);
-    if(!a) return speakFallback(text);
+    function done(){ if(onDone){ try{ onDone(); }catch(e){} } }
+    if(!fileSlug || brokenAudio[fileSlug]){ speakFallback(text); return done(); }
+    var a = audioFor(fileSlug);
+    if(!a){ speakFallback(text); return done(); }
     currentAudio = a;
+    a.onended = done;
     var fellBack = false;
     function fallback(){
       if(fellBack) return;
       fellBack = true;
-      brokenAudio[slug] = true;
+      brokenAudio[fileSlug] = true;
       if(currentAudio === a) currentAudio = null;
+      done();
       speakFallback(text);
     }
     try{
@@ -443,10 +480,35 @@ h1{
     }catch(e){ fallback(); }
     return true;
   }
+  function speak(text){
+    clearPlayingBtn();
+    return playFile(slugOf(text), text);
+  }
+  /* the English definition of WORDS[i] — def-{slug}.mp3, speaking the sentence if it cannot load */
+  function speakDef(i, btn){
+    var w = WORDS[i];
+    if(!w) return;
+    clearPlayingBtn();
+    if(btn){ playingBtn = btn; try{ btn.classList.add('playing'); }catch(e){} }
+    playFile('def-' + (w.slug || slugOf(w.w)), w.def, function(){
+      if(playingBtn === btn) clearPlayingBtn();
+    });
+  }
 
   /* ── audio buttons ───────────────────────── */
   function speakBtn(text, cls, label){
     return '<button class="iconbtn ' + (cls||'') + '" data-act="speak" data-text="' + esc(text) + '" aria-label="' + esc(label||'발음 듣기') + '">🔊</button>';
+  }
+  /* the English definition, as one big tappable button */
+  function defBtn(i, cls, quoted){
+    var w = WORDS[i];
+    if(!w) return '';
+    var t = quoted ? '“' + w.def + '”' : w.def;
+    return '<button class="' + (cls||'') + ' defplay" data-act="speakdef" data-i="' + i + '"' +
+      ' aria-label="' + esc(w.def) + ' 영영풀이 발음 듣기" aria-live="off">' +
+      '<span class="spk" aria-hidden="true">🔊</span>' +
+      '<span class="dtx">' + esc(t) + '</span>' +
+    '</button>';
   }
 
   /* ── views ───────────────────────────────── */
@@ -489,7 +551,7 @@ h1{
         '<div class="grow"><div class="tname">👀 단어장 훑어보기</div></div>' +
         '<span class="count" id="starcount">외운 단어 ' + starCount() + '/' + WORDS.length + '</span>' +
       '</div>' +
-      '<p class="lead">단어를 읽고 🔊 를 눌러 발음을 들어 보세요. 외운 단어는 ☆ 를 눌러 표시해 둘 수 있어요.</p>' +
+      '<p class="lead">단어를 읽고 🔊 를 눌러 발음을 들어 보세요. 영어 뜻풀이를 눌러도 읽어 줘요. 외운 단어는 ☆ 를 눌러 표시해 둘 수 있어요.</p>' +
       '<div class="cards">';
     WORDS.forEach(function(w,i){
       var starred = !!S.stars[i];
@@ -506,7 +568,7 @@ h1{
           '</div>' +
         '</div>' +
         '<div class="wmeta"><span class="pos">' + esc(w.pos) + '</span><span class="poskr">' + esc(w.posKr) + '</span></div>' +
-        '<p class="wdef">' + esc(w.def) + '</p>' +
+        defBtn(i, 'wdef', false) +
         '<p class="wkr">' + esc(w.kr) + '</p>' +
       '</article>';
     });
@@ -539,7 +601,7 @@ h1{
         (w.syl && w.syl.toLowerCase() !== w.w.toLowerCase() ? '<div class="wsyl">' + esc(w.syl) + '</div>' : '') +
         '<p class="ask">이 단어의 뜻은 무엇일까요?</p>' + optionsHTML(q);
     } else if(q.type === 'definition'){
-      html += '<blockquote class="qdef">“' + esc(w.def) + '”</blockquote>' +
+      html += defBtn(q.wi, 'qdef', true) +
         '<p class="ask">이 뜻에 맞는 단어를 골라 보세요.</p>' + optionsHTML(q) +
         (S.answered ? '<div class="qrow" style="margin-top:14px">' + speakBtn(w.w, 'sm', w.w + ' 발음 듣기') +
           '<span class="hint" style="margin:0">정답 <b>' + esc(w.w) + '</b> 발음을 들어 보세요.</span></div>' : '');
@@ -547,7 +609,7 @@ h1{
       var letters = w.w.replace(/[^A-Za-z]/g,'').length;
       var twoWords = /\s/.test(w.w);
       html += '<p class="krbig">' + esc(w.kr) + '</p>' +
-        '<blockquote class="qdef sm">' + esc(w.def) + '</blockquote>' +
+        defBtn(q.wi, 'qdef sm', false) +
         '<div class="qrow" style="margin-top:12px">' + speakBtn(w.w, '', w.w + ' 발음 듣기') +
           '<span class="hint" style="margin:0">단어 발음을 듣고 철자를 써 보세요.</span></div>' +
         '<div class="slots" aria-hidden="true">' + slotsHTML(w.w) + '</div>' +
@@ -656,6 +718,7 @@ h1{
   /* ── render ──────────────────────────────── */
   function render(){
     stopAudio();
+    clearPlayingBtn();
     if(S.screen === 'cards') main.innerHTML = viewCards();
     else if(S.screen === 'quiz') main.innerHTML = viewQuiz();
     else if(S.screen === 'result') main.innerHTML = viewResult();
@@ -764,6 +827,7 @@ h1{
     if(act === 'home'){ S.screen = 'home'; render(); return; }
     if(act === 'quit'){ S.screen = 'home'; render(); return; }
     if(act === 'speak'){ speak(el.getAttribute('data-text') || ''); return; }
+    if(act === 'speakdef'){ speakDef(parseInt(el.getAttribute('data-i'),10), el); return; }
     if(act === 'star'){ toggleStar(parseInt(el.getAttribute('data-i'),10), el); return; }
     if(act === 'pick'){ chooseOption(parseInt(el.getAttribute('data-i'),10)); return; }
     if(act === 'next'){ nextQuestion(); return; }
