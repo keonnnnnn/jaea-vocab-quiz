@@ -129,7 +129,7 @@ with _Ctx():
         ok('card word shows', page.locator('.wword').first.inner_text().strip() == 'ingredient')
         ok('syllable shown', 'in · gre · di · ent' == page.locator('.wsyl').first.inner_text().strip())
         ok('pos chip', page.locator('.pos').first.inner_text().strip().lower() == 'noun')
-        ok('definition shown', page.locator('.wdef').first.inner_text().strip() == DATA['ingredient'][2])
+        ok('definition shown', page.locator('.wdef').first.inner_text().replace('🔊','').strip() == DATA['ingredient'][2])
         ok('korean shown', page.locator('.wkr').first.inner_text().strip() == '재료')
         ok('speaker buttons', page.locator('[data-act="speak"]').count() == 12, page.locator('[data-act="speak"]').count())
         page.locator('[data-act="speak"]').first.click()
