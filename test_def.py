@@ -83,7 +83,7 @@ def audio_of(page, slug):
 def playing(page, slug):
     st = audio_status.get(slug)
     a = audio_of(page, slug)
-    good = (st == 200 and a is not None and a["paused"] is False and a["t"] > 0 and not a["err"])
+    good = (st in (200, 206) and a is not None and a["paused"] is False and a["t"] > 0 and not a["err"])
     return good, (st, a)
 
 
@@ -233,7 +233,7 @@ def main():
         page.emulate_media(color_scheme="light")
 
         got = {k: v for k, v in audio_status.items() if k.startswith("def-")}
-        ok("def mp3 12개 모두 200", len([k for k, v in got.items() if v == 200]) == 12, got)
+        ok("def mp3 12개 모두 200/206", len([k for k, v in got.items() if v in (200, 206)]) == 12, got)
         ok("console 에러 0건", len(console) == 0, console)
 
         b.close()
