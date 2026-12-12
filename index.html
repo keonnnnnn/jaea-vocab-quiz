@@ -315,18 +315,18 @@ h1{
   'use strict';
 
   var WORDS = [
-    {w:'ingredient', pos:'noun', posKr:'명사', def:'one of the foods used to make a dish', kr:'재료', syl:'in · gre · di · ent'},
-    {w:'vegetarian', pos:'noun', posKr:'명사', def:'a person who does not eat meat', kr:'채식주의자', syl:'veg · e · ta · ri · an'},
-    {w:'planet', pos:'noun', posKr:'명사', def:'a very large round object in space that moves around a star', kr:'행성', syl:'plan · et'},
-    {w:'farmland', pos:'noun', posKr:'명사', def:'a piece of land used to grow crops or raise animals for food', kr:'농지', syl:'farm · land'},
-    {w:'cut down', pos:'verb phrase', posKr:'동사구', def:'to make a tree fall by cutting it near the bottom', kr:'(나무를 잘라) 쓰러뜨리다', syl:'cut / down'},
-    {w:'heart', pos:'noun', posKr:'명사', def:'the organ in your chest that pumps blood', kr:'심장', syl:'heart'},
-    {w:'blend', pos:'verb', posKr:'동사', def:'to fully mix things into a smooth substance', kr:'섞다, 혼합하다', syl:'blend'},
-    {w:'add', pos:'verb', posKr:'동사', def:'to put something with one or more things', kr:'첨가하다', syl:'add'},
-    {w:'process', pos:'noun', posKr:'명사', def:'a set of actions that are done in order to achieve a goal', kr:'과정', syl:'pro · cess'},
-    {w:'produce', pos:'verb', posKr:'동사', def:'to make something to be sold', kr:'생산하다', syl:'pro · duce'},
-    {w:'harm', pos:'verb', posKr:'동사', def:'to make something worse', kr:'해치다', syl:'harm'},
-    {w:'room', pos:'noun', posKr:'명사', def:'the amount of space that a thing needs', kr:'자리, 공간', syl:'room'}
+    {w:'ingredient', slug:'ingredient', pos:'noun', posKr:'명사', def:'one of the foods used to make a dish', kr:'재료', syl:'in · gre · di · ent'},
+    {w:'vegetarian', slug:'vegetarian', pos:'noun', posKr:'명사', def:'a person who does not eat meat', kr:'채식주의자', syl:'veg · e · ta · ri · an'},
+    {w:'planet', slug:'planet', pos:'noun', posKr:'명사', def:'a very large round object in space that moves around a star', kr:'행성', syl:'plan · et'},
+    {w:'farmland', slug:'farmland', pos:'noun', posKr:'명사', def:'a piece of land used to grow crops or raise animals for food', kr:'농지', syl:'farm · land'},
+    {w:'cut down', slug:'cut-down', pos:'verb phrase', posKr:'동사구', def:'to make a tree fall by cutting it near the bottom', kr:'(나무를 잘라) 쓰러뜨리다', syl:'cut / down'},
+    {w:'heart', slug:'heart', pos:'noun', posKr:'명사', def:'the organ in your chest that pumps blood', kr:'심장', syl:'heart'},
+    {w:'blend', slug:'blend', pos:'verb', posKr:'동사', def:'to fully mix things into a smooth substance', kr:'섞다, 혼합하다', syl:'blend'},
+    {w:'add', slug:'add', pos:'verb', posKr:'동사', def:'to put something with one or more things', kr:'첨가하다', syl:'add'},
+    {w:'process', slug:'process', pos:'noun', posKr:'명사', def:'a set of actions that are done in order to achieve a goal', kr:'과정', syl:'pro · cess'},
+    {w:'produce', slug:'produce', pos:'verb', posKr:'동사', def:'to make something to be sold', kr:'생산하다', syl:'pro · duce'},
+    {w:'harm', slug:'harm', pos:'verb', posKr:'동사', def:'to make something worse', kr:'해치다', syl:'harm'},
+    {w:'room', slug:'room', pos:'noun', posKr:'명사', def:'the amount of space that a thing needs', kr:'자리, 공간', syl:'room'}
   ];
 
   var PRAISE = ['정답이에요! 👏','딱 맞았어요! ✨','좋아요! 👌','완벽해요! 🌟','멋져요! 💪'];
@@ -366,7 +366,8 @@ h1{
     var n=0; for(var k in S.stars){ if(S.stars[k]) n++; } return n;
   }
 
-  /* ── speech ──────────────────────────────── */
+  /* ── speech: MP3 in the app folder first, speechSynthesis as fallback ── */
+  var AUDIO_DIR = 'audio/';
   var speechOK = (typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined');
   var voice = null;
   function chooseVoice(){
@@ -383,7 +384,8 @@ h1{
     chooseVoice();
     try{ window.speechSynthesis.addEventListener('voiceschanged', chooseVoice); }catch(e){}
   }
-  function speak(text){
+  /* speechSynthesis path — used only when the MP3 cannot play */
+  function speakFallback(text){
     if(!speechOK) return false;
     try{
       window.speechSynthesis.cancel();
@@ -396,11 +398,55 @@ h1{
       return true;
     }catch(e){ return false; }
   }
+  var audioEls = {};      /* slug -> <audio> element (one per word) */
+  var brokenAudio = {};   /* slug -> true when its MP3 failed */
+  var currentAudio = null;
+  function slugOf(text){ return String(text == null ? '' : text).toLowerCase().replace(/\s+/g,'-'); }
+  function audioFor(slug){
+    if(!slug) return null;
+    if(audioEls[slug]) return audioEls[slug];
+    if(typeof window.Audio === 'undefined') return null;
+    try{
+      var a = new window.Audio(AUDIO_DIR + slug + '.mp3');
+      a.preload = 'auto';
+      a.addEventListener('error', function(){ brokenAudio[slug] = true; }, false);
+      audioEls[slug] = a;
+      return a;
+    }catch(e){ return null; }
+  }
+  function stopAudio(){
+    if(currentAudio){
+      try{ currentAudio.pause(); currentAudio.currentTime = 0; }catch(e){}
+      currentAudio = null;
+    }
+    try{ if(speechOK) window.speechSynthesis.cancel(); }catch(e){}
+  }
+  function speak(text){
+    var slug = slugOf(text);
+    stopAudio();
+    if(brokenAudio[slug]) return speakFallback(text);
+    var a = audioFor(slug);
+    if(!a) return speakFallback(text);
+    currentAudio = a;
+    var fellBack = false;
+    function fallback(){
+      if(fellBack) return;
+      fellBack = true;
+      brokenAudio[slug] = true;
+      if(currentAudio === a) currentAudio = null;
+      speakFallback(text);
+    }
+    try{
+      try{ a.currentTime = 0; }catch(e){}
+      var p = a.play();
+      if(p && typeof p.then === 'function'){ p.then(null, fallback); }
+    }catch(e){ fallback(); }
+    return true;
+  }
 
   /* ── audio buttons ───────────────────────── */
   function speakBtn(text, cls, label){
-    if(!speechOK) return '';
-    return '<button class="iconbtn ' + (cls||'') + '" data-act="speak" data-text="' + esc(text) + '" aria-label="' + esc(label||'발음 듣기') + '">🔊</button>';
+    return '<button class="iconbtn ' + (cls||'') + '" data-act="speak" data-text="' + esc(text) + '" aria-label="' + esc(label||'발음 듣기") + '">🔊</button>';
   }
 
   /* ── views ───────────────────────────────── */
@@ -494,7 +540,9 @@ h1{
         '<p class="ask">이 단어의 뜻은 무엇일까요?</p>' + optionsHTML(q);
     } else if(q.type === 'definition'){
       html += '<blockquote class="qdef">“' + esc(w.def) + '”</blockquote>' +
-        '<p class="ask">이 뜻에 맞는 단어를 골라 보세요.</p>' + optionsHTML(q);
+        '<p class="ask">이 뜻에 맞는 단어를 골라 보세요.</p>' + optionsHTML(q) +
+        (S.answered ? '<div class="qrow" style="margin-top:14px">' + speakBtn(w.w, 'sm', w.w + ' 발음 듣기') +
+          '<span class="hint" style="margin:0">정답 <b>' + esc(w.w) + '</b> 발음을 들어 보세요.</span></div>' : '');
     } else {
       var letters = w.w.replace(/[^A-Za-z]/g,'').length;
       var twoWords = /\s/.test(w.w);
@@ -607,6 +655,7 @@ h1{
 
   /* ── render ──────────────────────────────── */
   function render(){
+    stopAudio();
     if(S.screen === 'cards') main.innerHTML = viewCards();
     else if(S.screen === 'quiz') main.innerHTML = viewQuiz();
     else if(S.screen === 'result') main.innerHTML = viewResult();
@@ -748,6 +797,8 @@ h1{
   ring.innerHTML = rings;
 
   loadStars();
+  /* warm the MP3s so the first 🔊 plays at once */
+  WORDS.forEach(function(w){ audioFor(w.slug || slugOf(w.w)); });
   render();
 })();
 </script>
